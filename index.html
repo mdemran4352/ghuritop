@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghuritop — Watch Ads &amp; Earn</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="//libtl.com/sdk.js" data-zone="12609385" data-sdk="show_12609385"></script>
+<style>
+  body { margin:0; font-family:-apple-system, Roboto, sans-serif; background:#0f172a; color:#e2e8f0; display:flex; min-height:100vh; align-items:center; justify-content:center; }
+  .card { width:90%; max-width:420px; background:#1e293b; border-radius:18px; padding:24px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  h1 { font-size:20px; margin:0 0 8px; }
+  p { font-size:14px; color:#94a3b8; line-height:1.5; margin:8px 0; }
+  .reward { font-size:28px; font-weight:700; color:#22c55e; margin:12px 0; }
+  button { width:100%; padding:16px; font-size:16px; font-weight:700; border:none; border-radius:12px; background:#2563eb; color:#fff; cursor:pointer; margin-top:16px; }
+  button:disabled { background:#475569; cursor:not-allowed; }
+  .status { margin-top:14px; font-size:13px; color:#fbbf24; min-height:18px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>📺 অ্যাড দেখে পয়েন্ট আয় করুন</h1>
+  <p>নিচের বাটনে ট্যাপ করে একটি ছোট বিজ্ঞাপন দেখুন। বিজ্ঞাপনটি সম্পূর্ণ দেখার পরই আপনার অ্যাকাউন্টে পয়েন্ট যোগ হবে।</p>
+  <div class="reward">+10 পয়েন্ট</div>
+  <button id="watchBtn">📺 Watch Ad</button>
+  <div class="status" id="status"></div>
+</div>
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+  const btn = document.getElementById("watchBtn");
+  const status = document.getElementById("status");
+
+  btn.addEventListener("click", function () {
+    if (typeof show_12609385 !== "function") {
+      status.textContent = "অ্যাড এখন লোড হচ্ছে না। একটু পরে আবার চেষ্টা করুন।";
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = "বিজ্ঞাপন লোড হচ্ছে…";
+    show_12609385().then(function () {
+      status.textContent = "✅ অ্যাড দেখা হয়েছে! পয়েন্ট যোগ হচ্ছে…";
+      tg.sendData(JSON.stringify({ action: "ad_reward" }));
+    }).catch(function () {
+      status.textContent = "অ্যাড সম্পূর্ণ দেখা হয়নি বা এখন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
